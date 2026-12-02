@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/AppIcon.png" alt="Solo app icon" width="128" height="128" />
+</p>
+
 # Solo
 
 A lightweight native macOS menu bar window manager for **single-app floating mode**:
@@ -22,16 +26,15 @@ swift test
 ./scripts/build-app.sh --install
 ```
 
-## Switching from AeroSpace
+## Setup
 
-1. Quit AeroSpace (and optionally set `start-at-login = false` in `~/.config/aerospace/aerospace.toml`).
-2. Launch `/Applications/Solo.app`.
-3. Grant **Accessibility** permission to `Solo` in **System Settings → Privacy & Security → Accessibility**.
-4. Optionally enable **Start at Login** from the Solo menu bar icon.
+1. Launch `/Applications/Solo.app`.
+2. Grant **Accessibility** permission to `Solo` in **System Settings → Privacy & Security → Accessibility**.
+3. Optionally enable **Start at Login** from the Solo menu bar icon.
 
 ## Configuration
 
-Solo automatically creates and hot-reloads `~/.config/solo/config.json`:
+Adjust padding directly from the menu bar (**Padding** presets, `±4 pt`, or custom uniform/per-side values), or edit `~/.config/solo/config.json` (auto-created and hot-reloaded on save):
 
 - `padding`: default `{ "top": 20, "right": 20, "bottom": 20, "left": 20 }`.
 - `displayProfiles`: resolution- and name-based rulesets (`minWidth`, optional `maxWidth`, optional `displayNameContains`, optional `padding`, `hideOtherApps`, `enabled`). Most specific matching profile wins.
