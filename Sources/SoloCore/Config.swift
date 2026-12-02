@@ -197,7 +197,7 @@ public struct SoloConfig: Codable, Equatable, Sendable {
         padAllStandardWindowsOfFocusedApp: Bool = true,
         minExpansionRatio: Double = 0.85,
         displayProfiles: [DisplayProfile] = Self.defaultDisplayProfiles,
-        ignoreApps: [String] = Self.defaultIgnoreApps,
+        ignoreApps: [String] = [],
         floatApps: [String] = Self.defaultFloatApps,
         manageApps: [String] = [],
         windowRules: [WindowRule] = []
@@ -221,22 +221,6 @@ public struct SoloConfig: Codable, Equatable, Sendable {
         )
     ]
 
-    public static let defaultIgnoreApps: [String] = [
-        "com.apple.SecurityAgent",
-        "com.apple.CoreServicesUIAgent",
-        "com.apple.UserNotificationCenter",
-        "com.apple.Spotlight",
-        "com.apple.notificationcenterui",
-        "com.apple.controlcenter",
-        "com.apple.dock",
-        "com.apple.WindowManager",
-        "com.apple.loginwindow",
-        "com.raycast.macos",
-        "com.1password.1password-launcher",
-        "com.agilebits.onepassword7-helper",
-        "com.1password.browser-support"
-    ]
-
     public static let defaultFloatApps: [String] = [
         "com.dmitrynikolaev.numi",
         "com.apple.calculator"
@@ -255,7 +239,7 @@ public struct SoloConfig: Codable, Equatable, Sendable {
         self.minExpansionRatio = try c.decodeIfPresent(Double.self, forKey: .minExpansionRatio) ?? 0.85
         self.displayProfiles = try c.decodeIfPresent([DisplayProfile].self, forKey: .displayProfiles)
             ?? Self.defaultDisplayProfiles
-        self.ignoreApps = try c.decodeIfPresent([String].self, forKey: .ignoreApps) ?? Self.defaultIgnoreApps
+        self.ignoreApps = try c.decodeIfPresent([String].self, forKey: .ignoreApps) ?? []
         self.floatApps = try c.decodeIfPresent([String].self, forKey: .floatApps) ?? Self.defaultFloatApps
         self.manageApps = try c.decodeIfPresent([String].self, forKey: .manageApps) ?? []
         self.windowRules = try c.decodeIfPresent([WindowRule].self, forKey: .windowRules) ?? []

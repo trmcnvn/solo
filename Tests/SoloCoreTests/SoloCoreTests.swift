@@ -267,7 +267,7 @@ struct GeometryAndConfigTests {
         #expect(decoded.padding == Padding(top: 16, right: 16, bottom: 16, left: 16))
         #expect(decoded.hideOtherApps == true)
         #expect(decoded.minExpansionRatio == 0.85)
-        #expect(!decoded.ignoreApps.isEmpty)
+        #expect(decoded.ignoreApps.isEmpty)
 
         // Default display profile must inherit top-level padding rather than overriding it.
         let resolved = decoded.resolvedRules(forScreenWidth: 1512, displayName: "Built-in Retina Display")
