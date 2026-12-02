@@ -61,8 +61,25 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<EOF
 </plist>
 EOF
 
-echo "Code-signing $APP_BUNDLE (ad-hoc)..."
-codesign --force --deep --sign - "$APP_BUNDLE"
+SIGN_IDENTITY="${SOLO_SIGN_IDENTITY:-}"
+if [[ -z "$SIGN_IDENTITY" ]]; then
+  SIGN_IDENTITY="$(security find-identity -v -p codesigning 2>/dev/null \
+    | awk -F'"' '/Developer ID Application:/ { print $2; exit }')"
+fi
+if [[ -z "$SIGN_IDENTITY" ]]; then
+  SIGN_IDENTITY="$(security find-identity -v -p codesigning 2>/dev/null \
+    | awk -F'"' '/Apple Development:/ { print $2; exit }')"
+fi
+if [[ -z "$SIGN_IDENTITY" ]]; then
+  SIGN_IDENTITY="-"
+fi
+
+echo "Code-signing $APP_BUNDLE ($SIGN_IDENTITY)..."
+if [[ "$SIGN_IDENTITY" == "-" ]]; then
+  codesign --force --deep --sign - "$APP_BUNDLE"
+else
+  codesign --force --deep --options runtime --sign "$SIGN_IDENTITY" "$APP_BUNDLE"
+fi
 
 echo "Built: $APP_BUNDLE"
 
