@@ -198,7 +198,7 @@ public struct SoloConfig: Codable, Equatable, Sendable {
         minExpansionRatio: Double = 0.85,
         displayProfiles: [DisplayProfile] = Self.defaultDisplayProfiles,
         ignoreApps: [String] = [],
-        floatApps: [String] = Self.defaultFloatApps,
+        floatApps: [String] = [],
         manageApps: [String] = [],
         windowRules: [WindowRule] = []
     ) {
@@ -221,11 +221,6 @@ public struct SoloConfig: Codable, Equatable, Sendable {
         )
     ]
 
-    public static let defaultFloatApps: [String] = [
-        "com.dmitrynikolaev.numi",
-        "com.apple.calculator"
-    ]
-
     public static let `default` = SoloConfig()
 
     // Resilient decoding so partial user configs fall back to sane defaults.
@@ -240,7 +235,7 @@ public struct SoloConfig: Codable, Equatable, Sendable {
         self.displayProfiles = try c.decodeIfPresent([DisplayProfile].self, forKey: .displayProfiles)
             ?? Self.defaultDisplayProfiles
         self.ignoreApps = try c.decodeIfPresent([String].self, forKey: .ignoreApps) ?? []
-        self.floatApps = try c.decodeIfPresent([String].self, forKey: .floatApps) ?? Self.defaultFloatApps
+        self.floatApps = try c.decodeIfPresent([String].self, forKey: .floatApps) ?? []
         self.manageApps = try c.decodeIfPresent([String].self, forKey: .manageApps) ?? []
         self.windowRules = try c.decodeIfPresent([WindowRule].self, forKey: .windowRules) ?? []
     }

@@ -161,7 +161,7 @@ public enum WindowClassifier {
             return .float(reason: "native-fullscreen")
         }
 
-        // App-level float list (e.g. Numi, Calculator).
+        // App-level float list.
         if config.isFloatApp(bundleId: snapshot.bundleId) {
             return .float(reason: "config-float-app")
         }
